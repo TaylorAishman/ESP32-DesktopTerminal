@@ -5,8 +5,8 @@ Keep this file short. It is a map; details live in the files it points to.
 ## Commands
 
 - Full check (t1): `CHECK_T1` in `.devteam/config`. `/devteam:check` runs it; `/devteam:check t0` runs the per-step check.
-- Run the app: `TODO`
-- Run one test: `TODO`
+- Run the simulator: `cargo run -p dt-sim`; firmware: `cd firmware && cargo build --release` (esp toolchain; `DT_ALLOW_EXAMPLE_CONFIG=1` without secrets)
+- Run one test: `cargo test -p <crate> <name>`
 
 ## Where things are
 
@@ -47,4 +47,4 @@ Single stages: `/devteam:design`, `/devteam:build`, `/devteam:integrate`, `/devt
 
 ## Conventions
 
-TODO: language version, formatter, naming, error handling.
+Rust 2021, MSRV 1.82. `cargo fmt`, clippy with `-D warnings`. `unsafe` only in `firmware/dt-hal` (`scripts/check-unsafe.sh`). Mark slow, networked or timing tests `#[ignore]`; they run in the T3 CI job.

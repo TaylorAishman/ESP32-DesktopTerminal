@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "17 3 * * *"
 
 env:
   CARGO_TERM_COLOR: always
@@ -28,6 +30,8 @@ jobs:
         run: cargo clippy --workspace --all-targets --all-features -- -D warnings
       - name: Test (unit, component and golden-image tests)
         run: cargo test --workspace
+      - name: Build
+        run: cargo build --workspace --all-targets
       - name: Upload frames that differ from their golden images
         if: failure()
         uses: actions/upload-artifact@v4
@@ -62,3 +66,34 @@ jobs:
       - name: Build
         working-directory: firmware
         run: cargo build --release
+
+  audit:
+    name: Dependency audit and secret scan (T2)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install cargo-audit
+        run: cargo install cargo-audit --locked
+      - name: Audit host lockfile
+        run: cargo audit
+      - name: Audit firmware lockfile
+        run: cargo audit --file firmware/Cargo.lock
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  slow:
+    name: Slow and networked tests (T3, scheduled)
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      # Tests marked #[ignore] (slow, networked or timing-based) run here only.
+      - name: Ignored tests
+        run: cargo test --workspace -- --ignored
