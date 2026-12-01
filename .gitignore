@@ -14,3 +14,5 @@
 
 # ESP-IDF and tools downloaded by esp-idf-sys
 /firmware/.embuild/
+.devteam/worktrees/
+.devteam/state/

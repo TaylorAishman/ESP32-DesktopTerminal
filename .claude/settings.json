@@ -1,10 +1,56 @@
 {
   "permissions": {
     "deny": [
-      "Read(./config/secrets.toml)",
+      "Bash(git -C * push --force *)",
+      "Bash(git -C * push -f *)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
       "Edit(./config/secrets.toml)",
-      "Read(./config/user.toml)",
-      "Edit(./config/user.toml)"
+      "Edit(./config/user.toml)",
+      "Read(./config/secrets.toml)",
+      "Read(./config/user.toml)"
+    ],
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(bash *devteam*scripts/chains.sh*)",
+      "Bash(bash *devteam*scripts/check.sh*)",
+      "Bash(bash *devteam*scripts/ci.sh*)",
+      "Bash(bash *devteam*scripts/cleanup.sh*)",
+      "Bash(bash *devteam*scripts/digest.sh*)",
+      "Bash(bash *devteam*scripts/land.sh*)",
+      "Bash(bash *devteam*scripts/metrics.sh*)",
+      "Bash(bash *devteam*scripts/pipeline.sh*)",
+      "Bash(bash *devteam*scripts/step.sh*)",
+      "Bash(gh run list *)",
+      "Bash(gh run view *)",
+      "Bash(gh run watch *)",
+      "Bash(git -C *)",
+      "Bash(git add *)",
+      "Bash(git branch *)",
+      "Bash(git cat-file *)",
+      "Bash(git commit *)",
+      "Bash(git config branch.*)",
+      "Bash(git diff *)",
+      "Bash(git fetch *)",
+      "Bash(git hash-object *)",
+      "Bash(git log *)",
+      "Bash(git ls-tree *)",
+      "Bash(git merge *)",
+      "Bash(git merge-base *)",
+      "Bash(git notes *)",
+      "Bash(git push --force-with-lease origin integration/*)",
+      "Bash(git push origin integration/*)",
+      "Bash(git rebase *)",
+      "Bash(git reset --hard HEAD^)",
+      "Bash(git rev-list *)",
+      "Bash(git rev-parse *)",
+      "Bash(git show *)",
+      "Bash(git stash *)",
+      "Bash(git status *)",
+      "Bash(git status)",
+      "Bash(git switch *)",
+      "Bash(git worktree *)"
     ]
-  }
+  },
+  "outputStyle": "engineering"
 }

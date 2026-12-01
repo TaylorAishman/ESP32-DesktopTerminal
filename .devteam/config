@@ -1,0 +1,66 @@
+# devteam project settings. Sourced by bash. Owned by the integrator agent:
+# /devteam:init fills it in; edit by hand to override.
+
+# --- Checks ---
+# t0, per step: format, lint, and the tests of the units affected by
+# $DEVTEAM_CHANGED (newline-separated changed paths; $DEVTEAM_BASE is the
+# default branch). Empty: CHECK_T1 is used.
+CHECK_T0=""
+# t1, per chain tip, merge and landing: format, lint, type check, all tests,
+# build. Deterministic. No network, no wall-clock tests (those are T3, in CI).
+CHECK_T1=""
+# Budgets in seconds. A slower run passes and is logged to .devteam/state/budget.log.
+T0_BUDGET=120
+T1_BUDGET=600
+# t1 checks running at once. Unset: cores / 4, at least 1.
+# CHECK_PARALLEL=2
+# Retry a failing check once; a pass on retry is logged as flaky.
+FLAKY_RETRY=1
+# Extended regex naming a failure line in check output. Unset: a generic default.
+# FAIL_PATTERN='(FAILED|panicked at|error\[)'
+
+# --- CI ---
+# 1: push integration/<slug> so CI runs on it.
+CI_PUSH=0
+# 1: a chain lands only after CI passed for the integration branch tip (needs CI_PUSH=1 and gh).
+CI_GATE=0
+# 1: the main session pushes the default branch after landing.
+PUSH_DEFAULT=0
+
+# --- Automation ---
+# Land a design with no open questions without asking.
+AUTO_DESIGN=1
+# Land a chain without asking when it is integrated, reviewed, step-checked,
+# CI-gated (if CI_GATE=1) and touches nothing in LAND_HOLD.
+AUTO_LAND=1
+# Space-separated globs. Chains touching these wait for /devteam:land.
+# Example: LAND_HOLD="migrations/* db/schema.* src/auth/* .env*"
+LAND_HOLD=""
+# Start a chain on top of its one unfinished After chain once that chain is reviewed.
+STACK=1
+# Run the t0 check at every step commit before a chain may auto-land.
+STEP_CHECK=1
+# Re-plan a step that is too big or stuck; re-plans allowed per chain.
+REPLAN=1
+REPLAN_MAX=3
+# Review rounds of changes-requested before a chain is parked.
+REVIEW_MAX=3
+# Chains building at once. Unset: the number of cores.
+# MAX_PARALLEL=8
+
+# --- Limits ---
+# Changed lines per step: planning target, and the size step.sh rejects.
+STEP_TARGET=150
+STEP_MAX=400
+# Requirement gaps logged during a build that trigger a requirements revision.
+GAP_MAX=10
+# Reference digest size limits, in lines.
+DIGEST_QUICKREF_MAX=100
+DIGEST_CARD_MAX=120
+
+# --- Housekeeping ---
+PRUNE_LANDED=1
+STALE_HOURS=24
+
+# Set if the default branch is not detected from origin/HEAD.
+# DEFAULT_BRANCH=main
